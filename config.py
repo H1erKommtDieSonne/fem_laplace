@@ -9,6 +9,7 @@ The default setup solves
     u = 0 on boundary(Omega)
 using linear triangular P1 finite elements.
 """
+
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -30,13 +31,26 @@ class Config:
     domain_name: str = "wavy"
 
     # Number of eigenpairs requested.
+    # Нужно минимум 4, чтобы построить 3-ю и 4-ю собственные функции.
     num_eigs: int = 4
 
     # Boundary condition. Current implemented base option: "dirichlet".
     boundary_condition: str = "dirichlet"
 
     # Which eigenmodes should be shown on plots.
-    modes_to_plot: tuple[int, ...] = (0, 1)
+    #
+    # Индексация начинается с нуля:
+    # 0 -> первая собственная функция
+    # 1 -> вторая собственная функция
+    # 2 -> третья собственная функция
+    # 3 -> четвертая собственная функция
+    #
+    # Сейчас строим все четыре:
+    modes_to_plot: tuple[int, ...] = (0, 1, 2, 3)
+
+    # Если хочешь строить только 3-ю и 4-ю функции,
+    # используй вместо строки выше:
+    # modes_to_plot: tuple[int, ...] = (2, 3)
 
     # Whether to save plots into results/.
     save_figures: bool = True
